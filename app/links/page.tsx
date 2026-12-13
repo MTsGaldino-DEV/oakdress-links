@@ -150,7 +150,7 @@ export default function Links() {
 
       <main
         id="conteudo-principal"
-        className="mx-auto max-w-[480px] overflow-x-clip bg-linen sm:my-8 sm:overflow-hidden sm:rounded-[32px] sm:shadow-[0_40px_120px_-40px_rgb(74_52_32/0.45)] sm:ring-1 sm:ring-oak/10"
+        className="mx-auto max-w-[480px] overflow-x-clip bg-linen sm:my-8 sm:overflow-clip sm:rounded-[32px] sm:shadow-[0_40px_120px_-40px_rgb(74_52_32/0.45)] sm:ring-1 sm:ring-oak/10"
       >
         {/* Curto de propósito: o site e as situações começam a aparecer na primeira tela. */}
         <header className="relative isolate flex min-h-[min(74svh,620px)] flex-col justify-end overflow-hidden rounded-b-[36px] px-5 pb-8">
@@ -225,24 +225,43 @@ export default function Links() {
           )}
         </div>
 
-        {/* Primeiro link: a loja virtual. */}
-        <div className="px-5 pt-4">
-          <Row
+        {/* Primeiro link e o de maior peso: a loja virtual, que faz as vezes de catálogo. */}
+        <div className="px-5 pt-5">
+          <a
             href={SITE}
-            titulo="Compre pelo site"
-            sub="Novidades, jeans e vestidos · Pix ou 4x sem juros"
-            icon={<Globe className="size-[18px]" aria-hidden="true" />}
-          />
+            {...ext}
+            className="group block rounded-[24px] bg-cream p-5 ring-2 ring-caramel shadow-[0_24px_50px_-26px_rgb(176_122_69/0.9)] transition-[box-shadow,scale] duration-300 hover:shadow-[0_28px_60px_-24px_rgb(176_122_69/1)] active:scale-[0.98]"
+          >
+            <span className="flex items-center justify-between gap-4">
+              <span>
+                <span className={`block ${label}`}>Loja virtual</span>
+                <span className="mt-2 block font-display text-[1.9rem] leading-[1.05] font-normal text-espresso">
+                  Compre pelo site
+                </span>
+              </span>
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-sand/70 text-oak ring-1 ring-oak/10">
+                <Globe className="size-6" aria-hidden="true" />
+              </span>
+            </span>
+            <span className="mt-2 block text-[0.88rem] leading-snug text-mute">
+              Novidades, jeans e vestidos com preço e tamanho · Pix ou 4x sem juros
+            </span>
+            <span className="mt-4 flex h-[52px] items-center justify-center gap-2 rounded-full bg-espresso text-[0.95rem] font-semibold text-cream transition-opacity group-hover:opacity-90">
+              Ver o catálogo
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </span>
+            {NEW_TAB}
+          </a>
         </div>
 
         <section aria-labelledby="ajuda-t" className="px-5 pt-10">
-          <h2 id="ajuda-t" className={label}>
+          <h2 id="ajuda-t" className={`reveal ${label}`}>
             Como podemos ajudar
           </h2>
 
           <ul className="mt-4 grid grid-cols-2 gap-2">
             {/* Destaque: o motivo mais comum. A cliente escolhe com qual consultora quer falar. */}
-            <li className="col-span-2">
+            <li className="reveal col-span-2">
               <div className="relative flex min-h-[200px] flex-col overflow-hidden rounded-[22px] bg-[radial-gradient(ellipse_at_100%_0%,rgb(217_180_138/0.45),transparent_60%),linear-gradient(160deg,#5a3f27,#2a1d13_75%)] p-4 text-cream ring-1 ring-oak/20">
                 <span className="flex items-start justify-between">
                   <span className="flex size-11 items-center justify-center rounded-full bg-cream/10 text-caramel-soft ring-1 ring-caramel-soft/30">
@@ -269,7 +288,7 @@ export default function Links() {
             {situacoes.map((s) => {
               const Icon = s.icon;
               return (
-                <li key={s.titulo}>
+                <li key={s.titulo} className="reveal">
                   <a
                     href={s.href}
                     {...ext}
@@ -299,7 +318,7 @@ export default function Links() {
             })}
 
             {/* Grupo das Meninas: comunidade no WhatsApp. Destaque caramelo, diferente do card escuro e dos claros. */}
-            <li className="col-span-2">
+            <li className="reveal col-span-2">
               <a
                 href={site.grupo}
                 {...ext}
@@ -348,19 +367,16 @@ export default function Links() {
               </a>
             </li>
           </ul>
-          <p className="mt-3 text-[0.78rem] leading-relaxed text-mute">
-            A mensagem já vai escrita. É só enviar.
-          </p>
         </section>
 
         {/*
           Único objeto que destoa: o cupom de primeira compra recortado como ingresso, escuro sobre a página clara.
         */}
         <section aria-labelledby="cupom-t" className="px-5 pt-12">
-          <h2 id="cupom-t" className={label}>
+          <h2 id="cupom-t" className={`reveal ${label}`}>
             Primeira compra
           </h2>
-          <div className="relative mt-4 rounded-[24px] bg-oak text-cream shadow-[0_30px_80px_-30px_rgb(74_52_32/0.7)]">
+          <div className="reveal relative mt-4 rounded-[24px] bg-oak text-cream shadow-[0_30px_80px_-30px_rgb(74_52_32/0.7)]">
             <div className="flex items-start justify-between px-6 pt-6">
               <div>
                 <p className="text-[0.62rem] font-bold tracking-[0.26em] text-caramel-soft uppercase">Presente da casa</p>
@@ -395,10 +411,10 @@ export default function Links() {
         </section>
 
         <section aria-labelledby="mais-t" className="px-5 pt-12">
-          <h2 id="mais-t" className={label}>
+          <h2 id="mais-t" className={`reveal ${label}`}>
             Mais
           </h2>
-          <div className="mt-4 grid gap-2">
+          <div className="reveal mt-4 grid gap-2">
             <Row
               href={`https://www.google.com/maps/search/?api=1&query=${mapsQuery}`}
               titulo="Visite a loja"

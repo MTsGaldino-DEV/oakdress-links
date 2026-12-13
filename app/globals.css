@@ -70,6 +70,26 @@
 }
 
 /*
+  Blocos sobem e aparecem conforme entram na tela. Só CSS: sem suporte (ou com movimento reduzido) já nascem visíveis.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry;
+    }
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+    scale: 0.94;
+  }
+}
+
+/*
   Botão fixo na zona do polegar: entra depois de ~1 tela. Só onde há animação ligada à rolagem;
   sem suporte fica oculto e valem os botões da página.
 */

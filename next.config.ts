@@ -1,9 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // O projeto é só o link da bio: a raiz leva para /links.
+  redirects() {
+    return [{ source: "/", destination: "/links", permanent: false }];
+  },
   turbopack: {
     rules: {
       "*.css": {
